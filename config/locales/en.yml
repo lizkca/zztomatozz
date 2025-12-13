@@ -32,6 +32,7 @@ en:
     name: "Pomodoro Timer"
   nav:
     records: "Records"
+    forum: "Forum"
     login: "Log in"
     logout: "Log out"
     signup: "Sign up"
@@ -84,3 +85,13 @@ en:
       records: "List and review your recent Pomodoro records"
       login: "Log in to save your Pomodoro history"
       signup: "Create an account to keep your Pomodoro records"
+  forum:
+    title: "Forum"
+    description: "Discuss Pomodoro methods and focus tips with the community"
+    new_topic: "New Topic"
+    create: "Create"
+    posts_count: "Posts"
+    topic_title_placeholder: "Enter topic title"
+    post_body_placeholder: "Enter your reply"
+    reply: "Reply"
+    topic_page_description: "Topic: %{title}"

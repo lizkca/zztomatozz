@@ -3,6 +3,7 @@ zh:
     name: "番茄计时器"
   nav:
     records: "记录"
+    forum: "论坛"
     login: "登录"
     logout: "退出"
     signup: "注册"
@@ -55,3 +56,13 @@ zh:
       records: "查看与管理你的近期番茄记录"
       login: "登录以保存你的番茄历史"
       signup: "注册账号以保存番茄记录"
+  forum:
+    title: "论坛"
+    description: "与社区一起交流番茄方法与专注技巧"
+    new_topic: "新话题"
+    create: "创建"
+    posts_count: "回复数"
+    topic_title_placeholder: "请输入话题标题"
+    post_body_placeholder: "请输入回复内容"
+    reply: "回复"
+    topic_page_description: "话题：%{title}"
