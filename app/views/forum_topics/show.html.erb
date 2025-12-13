@@ -1,0 +1,32 @@
+<div class="grid gap-6">
+  <div class="rounded-xl ring-1 ring-emerald-200 bg-white p-6">
+    <div class="text-lg font-semibold text-emerald-700"><%= @topic.title %></div>
+    <div class="text-xs text-slate-500 mt-1"><%= t("forum.posts_count") %> <%= @topic.posts_count %></div>
+  </div>
+
+  <div class="rounded-xl ring-1 ring-emerald-200 bg-white p-6">
+    <% @posts.each do |p| %>
+      <div class="py-3 border-b border-emerald-100">
+        <div class="text-sm text-slate-700"><%= simple_format(p.body) %></div>
+        <div class="text-xs text-slate-400 mt-1"><%= p.user&.email %> · <%= l(p.created_at, format: :short) %></div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="rounded-xl ring-1 ring-emerald-200 bg-white p-6">
+    <% if current_user %>
+      <%= form_with model: @post, url: forum_topic_forum_posts_path(@topic) do |f| %>
+        <div>
+          <%= f.text_area :body, rows: 4, class: "w-full rounded-lg ring-1 ring-slate-200 p-2", placeholder: t("forum.post_body_placeholder") %>
+        </div>
+        <div class="mt-3">
+          <%= f.submit t("forum.reply"), class: "px-3 py-2 rounded-lg bg-emerald-600 text-white" %>
+        </div>
+      <% end %>
+    <% else %>
+      <a href="<%= new_session_path %>" class="px-3 py-2 rounded-lg bg-emerald-100 text-emerald-700"><%= t("nav.login") %></a>
+    <% end %>
+  </div>
+</div>
+<% content_for :title, @topic.title %>
+<% content_for :description, t("forum.topic_page_description", title: @topic.title) %>

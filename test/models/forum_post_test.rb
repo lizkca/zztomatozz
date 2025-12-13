@@ -1,0 +1,15 @@
+require "test_helper"
+
+class ForumPostTest < ActiveSupport::TestCase
+  test "valid post" do
+    u = User.create!(email: "fp@example.com", password: "secret", password_confirmation: "secret")
+    t = ForumTopic.create!(title: "Hello", user: u)
+    p = ForumPost.new(forum_topic: t, user: u, body: "Body")
+    assert p.valid?
+  end
+
+  test "requires body, topic, user" do
+    p = ForumPost.new
+    assert_not p.valid?
+  end
+end

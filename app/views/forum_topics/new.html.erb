@@ -1,0 +1,12 @@
+<div class="rounded-xl ring-1 ring-emerald-200 bg-white p-6">
+  <div class="text-lg font-semibold text-emerald-700"><%= t("forum.new_topic") %></div>
+  <%= form_with model: @topic, url: forum_topics_path do |f| %>
+    <div class="mt-4">
+      <%= f.text_field :title, class: "w-full rounded-lg ring-1 ring-slate-200 p-2", placeholder: t("forum.topic_title_placeholder") %>
+    </div>
+    <div class="mt-4">
+      <%= f.submit t("forum.create"), class: "px-3 py-2 rounded-lg bg-emerald-600 text-white" %>
+    </div>
+  <% end %>
+</div>
+<% content_for :title, t("forum.new_topic") %>

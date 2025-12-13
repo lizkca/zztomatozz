@@ -10,7 +10,28 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_11_19_010303) do
+ActiveRecord::Schema[8.0].define(version: 2025_12_13_010202) do
+  create_table "forum_posts", force: :cascade do |t|
+    t.integer "forum_topic_id", null: false
+    t.integer "user_id", null: false
+    t.text "body", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_at"], name: "index_forum_posts_on_created_at"
+    t.index ["forum_topic_id"], name: "index_forum_posts_on_forum_topic_id"
+    t.index ["user_id"], name: "index_forum_posts_on_user_id"
+  end
+
+  create_table "forum_topics", force: :cascade do |t|
+    t.string "title", null: false
+    t.integer "user_id", null: false
+    t.integer "posts_count", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["updated_at"], name: "index_forum_topics_on_updated_at"
+    t.index ["user_id"], name: "index_forum_topics_on_user_id"
+  end
+
   create_table "pomodoro_sessions", force: :cascade do |t|
     t.string "visitor_id", null: false
     t.datetime "started_at", null: false
@@ -40,5 +61,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_19_010303) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "forum_posts", "forum_topics"
+  add_foreign_key "forum_posts", "users"
+  add_foreign_key "forum_topics", "users"
   add_foreign_key "pomodoro_sessions", "users"
 end

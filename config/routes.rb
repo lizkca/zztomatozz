@@ -15,6 +15,9 @@ Rails.application.routes.draw do
   get "calendar", to: "stats#calendar"
   get "sitemap.xml", to: "sitemaps#index", defaults: { format: :xml }
   resource :session, only: [ :new, :create, :destroy ]
+  resources :forum_topics do
+    resources :forum_posts, only: [ :create ]
+  end
   resources :users, only: [ :new, :create ]
   get "style-test", to: "style_test#index"
 end
