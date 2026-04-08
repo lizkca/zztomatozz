@@ -1,0 +1,36 @@
+<div data-controller="radio" class="grid gap-6">
+  <div class="rounded-xl ring-1 ring-emerald-200 bg-white p-6">
+    <div class="flex items-center justify-between">
+      <div class="text-lg font-semibold text-emerald-700"><%= t("radio.title") %></div>
+      <form method="get" class="flex items-center gap-2">
+        <label class="text-sm text-slate-600"><%= t("radio.filter_lang") %></label>
+        <select name="lang" class="rounded-lg ring-1 ring-slate-200 p-2" onchange="this.form.submit()">
+          <option value=""><%= t("radio.all_languages") %></option>
+          <% @languages.each do |l| %>
+            <option value="<%= l %>" <%= "selected" if l == @selected %>><%= l %></option>
+          <% end %>
+        </select>
+      </form>
+    </div>
+  </div>
+
+  <div class="rounded-xl ring-1 ring-emerald-200 bg-white p-6">
+    <div class="grid gap-3">
+      <% @stations.each do |s| %>
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="font-medium text-emerald-700"><%= s.name %></div>
+            <div class="text-xs text-slate-500"><%= s.country %> · <%= s.language %></div>
+          </div>
+          <button data-radio-target="play" data-action="radio#play" data-url="<%= s.stream_url %>" class="px-3 py-2 rounded-lg bg-emerald-50 text-emerald-700 active:scale-[0.98]"><%= t("radio.play") %></button>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="rounded-xl ring-1 ring-emerald-200 bg-white p-4">
+    <audio data-radio-target="audio" controls class="w-full"></audio>
+  </div>
+</div>
+<% content_for :title, t("radio.title") %>
+<% content_for :description, t("radio.description") %>

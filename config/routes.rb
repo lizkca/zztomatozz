@@ -18,6 +18,7 @@ Rails.application.routes.draw do
   resources :forum_topics do
     resources :forum_posts, only: [ :create ]
   end
+  resources :radios, only: [ :index ]
   resources :users, only: [ :new, :create ]
   get "style-test", to: "style_test#index"
 end

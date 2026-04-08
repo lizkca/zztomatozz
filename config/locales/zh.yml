@@ -4,6 +4,7 @@ zh:
   nav:
     records: "记录"
     forum: "论坛"
+    radio: "电台"
     login: "登录"
     logout: "退出"
     signup: "注册"
@@ -56,6 +57,12 @@ zh:
       records: "查看与管理你的近期番茄记录"
       login: "登录以保存你的番茄历史"
       signup: "注册账号以保存番茄记录"
+  radio:
+    title: "全球电台"
+    description: "收听世界各地的电台节目，按语言筛选"
+    filter_lang: "按语言筛选"
+    all_languages: "全部"
+    play: "播放"
   forum:
     title: "论坛"
     description: "与社区一起交流番茄方法与专注技巧"

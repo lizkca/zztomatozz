@@ -55,6 +55,7 @@
         <div class="flex items-center gap-4 text-sm">
           <a href="<%= pomodoro_sessions_path %>" class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700"><%= t("nav.records") %></a>
           <a href="<%= forum_topics_path %>" class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700"><%= t("nav.forum") %></a>
+          <a href="<%= radios_path %>" class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700"><%= t("nav.radio") %></a>
           <% if current_user %>
             <span class="text-emerald-700"><%= current_user.email %></span>
             <%= button_to t("nav.logout"), session_path, method: :delete, class: "px-3 py-1 rounded-lg bg-emerald-100 text-emerald-700" %>
